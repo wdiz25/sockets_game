@@ -1,0 +1,20 @@
+[project]
+name = "sockets-game"
+version = "0.1.0"
+description = "simple client/server bucket catch game using pygame"
+readme = "README.md"
+authors = [
+    { name = "William Disman", email = "61093919+wdiz25@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "keyboard>=0.13.5",
+    "pygame>=2.6.1",
+]
+
+[project.scripts]
+sockets-game = "sockets_game:main"
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
