@@ -1,7 +1,7 @@
 import keyboard, socket, time
 from const import BANNER, SLEEP_TIME, PORT
 
-def client_program():
+def client_program() -> None:
     for line in BANNER:
         print(line)
     host = input("Enter host IP address (or press Enter to connect to this machine): ")
@@ -40,6 +40,7 @@ def client_program():
             client_socket.send("esc".encode())
             
     client_socket.close()
+    print("Thanks for playing!")
 
 if __name__ == '__main__':
     client_program()

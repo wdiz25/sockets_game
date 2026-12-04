@@ -1,12 +1,19 @@
-import threading
-import pygame
-import socket
-import sys
+import threading, pygame, socket, sys
+from const import PORT
 
-name = "test"
-posx = 300
-posy = 200
+bucket = (300, 200)
 playing = True
+paused = False
+
+def get_local_ip() -> str:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+    except:
+        ip = "127.0.0.1"
+    s.close()
+    return ip
 
 def GameThread():
     pygame.init()
@@ -25,14 +32,15 @@ def GameThread():
     colorRect2 = (shapeColorOver)
     global posx 
     global posy 
+    global playing
     while playing:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                pygame.quit()
-                sys.exit()
+                #playing = False
+                sys.exit(0)
 
         screen.fill(background)
-        rect1.center = (posx, posy)
+        rect1.center = bucket
         collision = rect1.colliderect(rect2)
         pygame.draw.rect(screen, colorRect, rect1)
         if collision:
@@ -43,35 +51,35 @@ def GameThread():
         fps.tick(60)
 
 
-def ServerThread():
-    global posy
-    global posx
-    # get the hostname
-    host = socket.gethostbyname(socket.gethostname())
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    s.connect(("8.8.8.8", 80))
-    host = s.getsockname()[0]
-    s.close()
-    print(host) # has the ip address fo
-    port = 5000  # initiate port no above 1024
+def server_program() -> None:
+    global playing, bucket, paused
+    posx, posy = bucket
 
-    server_socket = socket.socket()  # get instance
-    # look closely. The bind() function takes tuple as argument
-    server_socket.bind((host, port))  # bind host address and port together
-    print("Server enabled...")
-    # configure how many client the server can listen simultaneously
+    server_socket = socket.socket()
+    try:
+        server_socket.bind(("0.0.0.0", PORT))
+    except:
+        print("Unable to bind to port " + str(PORT))
+        playing = False
+        sys.exit(1)
+    
+    print("\nServer enabled at " + get_local_ip() + ":" + str(PORT))
+    print("Waiting for connection...")
     server_socket.listen(2)
-    conn, address = server_socket.accept()  # accept new connection
-    print("Connection from: " + str(address))    
-    global playing
-    while playing:        
-        # receive data stream. it won't accept data packet greater than 1024 bytes
-        data = conn.recv(1024).decode()
-        if not data:
-            # if data is not received break
-            break
+
+    conn, address = server_socket.accept()
+    print("Connection from client at " + address[0] + ":" + str(address[1]))    
+
+    data = None
+    while playing:
+        try:     
+            data = conn.recv(1024).decode()
+        except:
+            playing = False
+            conn.close()
+            print("Client disconnected. Quitting game...")
         
-        print("from connected user: " + str(data))
+        print("Input received: " + str(data))
         if(data == 'w'):
             posy -= 10
         if(data == 's'):
@@ -80,13 +88,15 @@ def ServerThread():
             posx -= 10
         if(data == 'd'):
             posx += 10
-        if(data == 'q'):
+        if(data == 'enter'):
+            paused = not paused
+        if(data == 'esc'):
             playing = False
-            print("quitting game")
-    conn.close()  # close the connection
+            conn.close()
+            print("Quitting game...")
+        
+        bucket = (posx, posy)
 
-
-t1 = threading.Thread(target=GameThread, args=[])
-t2 = threading.Thread(target=ServerThread, args=[])
-t1.start()
-t2.start()
+if __name__ == '__main__':
+    threading.Thread(target=server_program).start()
+    threading.Thread(target=GameThread).start()
