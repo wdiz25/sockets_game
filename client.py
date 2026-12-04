@@ -1,6 +1,8 @@
 import keyboard, socket, time
 from const import BANNER, SLEEP_TIME, PORT
 
+playing = True
+
 def client_program() -> None:
     for line in BANNER:
         print(line)
@@ -19,26 +21,24 @@ def client_program() -> None:
     print("Connected to server at " + host + ":" + str(PORT))
     print("Welcome! Use WASD to move the bucket. Press Enter to pause/resume the game. Press Esc to quit.")
 
-    playing = True
+    def on_release_send(event):
+        if event.name in ['enter', 'esc']:
+            client_socket.send(event.name.encode())
+        if event.name == 'esc':
+            global playing
+            playing = False
+    keyboard.on_release(on_release_send)
     while playing:
         if keyboard.is_pressed('w'):
             client_socket.send('w'.encode())
-            time.sleep(SLEEP_TIME)
-        if keyboard.is_pressed('a'):
-            client_socket.send('a'.encode())
-            time.sleep(SLEEP_TIME)
         if keyboard.is_pressed('s'):
             client_socket.send('s'.encode())
-            time.sleep(SLEEP_TIME)
+        if keyboard.is_pressed('a'):
+            client_socket.send('a'.encode())
         if keyboard.is_pressed('d'):
             client_socket.send('d'.encode())
-            time.sleep(SLEEP_TIME)
-        if keyboard.is_pressed("enter"):
-            client_socket.send("enter".encode())
-        if keyboard.is_pressed("esc"):
-            playing = False
-            client_socket.send("esc".encode())
-            
+        time.sleep(SLEEP_TIME)
+
     client_socket.close()
     print("Thanks for playing!")
 
