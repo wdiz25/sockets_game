@@ -1,9 +1,9 @@
-import threading, pygame, socket, sys
-from const import PORT
+import sys, threading, pygame, socket, random
+from const import *
 
-bucket = (300, 200)
-playing = True
-paused = False
+bucket_position = STARTING_POSITION
+quit = False
+paused = True
 
 def get_local_ip() -> str:
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -15,88 +15,97 @@ def get_local_ip() -> str:
     s.close()
     return ip
 
-def GameThread():
+def move_bucket(x: int, y: int) -> None:
+    global bucket_position, paused
+    if paused: return
+    posx, posy = bucket_position
+    speed = 20
+    posx += speed * x
+    posy += speed * y
+    if (posx < SCREEN_SIZE[0] and posx >= 0 and 
+        posy < SCREEN_SIZE[1] and posy >= 100):
+        bucket_position = (posx, posy)
+
+def game() -> None:
+    global quit
     pygame.init()
-    background = (204, 230, 255)
-    shapeColor = (0, 51, 204)
-    shapeColorOver = (255, 0, 204)
+    clock  = pygame.time.Clock()
+    bucket = pygame.Rect(0, 0, BUCKET_SIZE[0], BUCKET_SIZE[1])
+    ball   = pygame.Rect(0, 0, BALL_SIZE[0], BALL_SIZE[1])
+    screen = pygame.display.set_mode(SCREEN_SIZE)
+    pygame.display.set_caption('Sockets Game')
+    new_ball = True
     
-    fps = pygame.time.Clock()
-    screen_size = screen_width, screen_height = 600, 400
-    rect2 = pygame.Rect(0, 0, 75, 75)
-    rect1 = pygame.Rect(0, 0, 25, 25)
-    screen = pygame.display.set_mode(screen_size)
-    pygame.display.set_caption('Welcome to CCN games')
-    
-    colorRect = (shapeColor)
-    colorRect2 = (shapeColorOver)
-    global posx 
-    global posy 
-    global playing
-    while playing:
+    while not quit:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                #playing = False
-                sys.exit(0)
+                sys.exit()
 
-        screen.fill(background)
-        rect1.center = bucket
-        collision = rect1.colliderect(rect2)
-        pygame.draw.rect(screen, colorRect, rect1)
+        if new_ball:
+            new_ball = False
+            ball.center = (random.randint(0, SCREEN_SIZE[0]), 0)
+        elif not paused:
+            ball.y += GRAVITY
+            if ball.y > SCREEN_SIZE[1]:
+                print("Ball missed!")
+                new_ball = True
+
+        bucket.center = bucket_position
+
+        screen.fill(BG_COLOR)
+        pygame.draw.rect(screen, BUCKET_COLOR, bucket, 6, 1)
+        pygame.draw.rect(screen, BALL_COLORS[0], ball)
+       
+        collision = bucket.colliderect(ball)
         if collision:
-            pygame.draw.rect(screen, colorRect2, rect2, 6, 1)
-        else:
-            pygame.draw.rect(screen, colorRect, rect2, 6, 1)
-        pygame.display.update()
-        fps.tick(60)
+            new_ball = True
 
+        pygame.display.update()
+        clock.tick(60)
 
 def server_program() -> None:
-    global playing, bucket, paused
-    posx, posy = bucket
+    global quit, paused
 
     server_socket = socket.socket()
     try:
         server_socket.bind(("0.0.0.0", PORT))
     except:
+        quit = True
         print("Unable to bind to port " + str(PORT))
-        playing = False
-        sys.exit(1)
+        return
     
-    print("\nServer enabled at " + get_local_ip() + ":" + str(PORT))
+    print("Server enabled at " + get_local_ip() + ":" + str(PORT))
     print("Waiting for connection...")
     server_socket.listen(2)
 
     conn, address = server_socket.accept()
-    print("Connection from client at " + address[0] + ":" + str(address[1]))    
+    print("Connection from client at " + address[0] + ":" + str(address[1]))  
 
     data = None
-    while playing:
+    while not quit:
         try:     
             data = conn.recv(1024).decode()
         except:
-            playing = False
+            quit = True
             conn.close()
             print("Client disconnected. Quitting game...")
         
         print("Input received: " + str(data))
         if(data == 'w'):
-            posy -= 10
+            move_bucket(0, -1)
         if(data == 's'):
-            posy += 10
+            move_bucket(0, 1)
         if(data == 'a'):
-            posx -= 10
+            move_bucket(-1, 0)
         if(data == 'd'):
-            posx += 10
+            move_bucket(1, 0)
         if(data == 'enter'):
             paused = not paused
         if(data == 'esc'):
-            playing = False
+            quit = True
             conn.close()
             print("Quitting game...")
-        
-        bucket = (posx, posy)
 
 if __name__ == '__main__':
-    threading.Thread(target=server_program).start()
-    threading.Thread(target=GameThread).start()
+    threading.Thread(target=server_program, daemon=True).start()
+    threading.Thread(target=game).start()

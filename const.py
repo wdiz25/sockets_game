@@ -12,3 +12,17 @@ BANNER = [
     r" |_____/ \___/ \___|_|\_\___|\__|___/  \_____|\__,_|_| |_| |_|\___| ",
     "\n",
 ]
+
+# Server Configuration
+BG_COLOR = (204, 230, 255)
+BUCKET_COLOR = (0, 51, 204)
+BALL_COLORS = [
+    (255, 0, 204)
+]
+
+SCREEN_SIZE = (800, 600)
+STARTING_POSITION = (400, 300)
+GRAVITY = 5
+
+BUCKET_SIZE = (75, 75)
+BALL_SIZE = (25, 25)
