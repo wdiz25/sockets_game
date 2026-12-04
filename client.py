@@ -1,6 +1,4 @@
-from keyboard import is_pressed
-from socket import socket
-from time import sleep
+import keyboard, socket, time
 from const import BANNER, SLEEP_TIME, PORT
 
 def client_program():
@@ -11,7 +9,7 @@ def client_program():
         host = "127.0.0.1"
     print("Connecting to server at " + host + ":" + str(PORT))
 
-    client_socket = socket()
+    client_socket = socket.socket()
     try:
         client_socket.connect((host, PORT))
     except:
@@ -23,21 +21,21 @@ def client_program():
 
     playing = True
     while playing:
-        if is_pressed('w'):
+        if keyboard.is_pressed('w'):
             client_socket.send('w'.encode())
-            sleep(SLEEP_TIME)
-        if is_pressed('a'):
+            time.sleep(SLEEP_TIME)
+        if keyboard.is_pressed('a'):
             client_socket.send('a'.encode())
-            sleep(SLEEP_TIME)
-        if is_pressed('s'):
+            time.sleep(SLEEP_TIME)
+        if keyboard.is_pressed('s'):
             client_socket.send('s'.encode())
-            sleep(SLEEP_TIME)
-        if is_pressed('d'):
+            time.sleep(SLEEP_TIME)
+        if keyboard.is_pressed('d'):
             client_socket.send('d'.encode())
-            sleep(SLEEP_TIME)
-        if is_pressed("enter"):
+            time.sleep(SLEEP_TIME)
+        if keyboard.is_pressed("enter"):
             client_socket.send("enter".encode())
-        if is_pressed("esc"):
+        if keyboard.is_pressed("esc"):
             playing = False
             client_socket.send("esc".encode())
             
