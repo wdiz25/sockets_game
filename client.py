@@ -1,18 +1,7 @@
 from keyboard import is_pressed
 from socket import socket
 from time import sleep
-
-PORT = 5000
-SLEEP_TIME = 0.03
-BANNER = [
-    r"   _____            _        _          _____                       ",
-    r"  / ____|          | |      | |        / ____|                      ",
-    r" | (___   ___   ___| | _____| |_ ___  | |  __  __ _ _ __ ___   ___  ",
-    r"  \___ \ / _ \ / __| |/ / _ \ __/ __| | | |_ |/ _` | '_ ` _ \ / _ \ ",
-    r"  ____) | (_) | (__|   <  __/ |_\__ \ | |__| | (_| | | | | | |  __/ ",
-    r" |_____/ \___/ \___|_|\_\___|\__|___/  \_____|\__,_|_| |_| |_|\___| ",
-    "\n",
-]
+from const import BANNER, SLEEP_TIME, PORT
 
 def client_program():
     for line in BANNER:
