@@ -13,18 +13,20 @@ BANNER = [
 ]
 
 # Server Configuration
-BG_COLOR = (204, 230, 255)
-BUCKET_COLOR = (0, 51, 204)
+BG_COLOR = (30, 30, 30)
+BUCKET_COLOR = (255, 255, 0)
 BALL_COLORS = [
-    (255, 0, 204),
-    (204, 255, 0),
-    (0, 204, 255),
+    (255, 0,   0  ),
+    (255, 183, 255),
+    (0,   255, 255),
+    (255, 183, 81 ),
 ]
-OVERLAY_COLOR = (0, 230, 255)
+OVERLAY_COLOR = (33, 33, 255)
+FONT_COLOR = (200, 200, 255)
 
 SCREEN_SIZE = (800, 600)
 STARTING_POSITION = (400, 500)
-BUCKET_SIZE = (75, 75)
-BALL_SIZE = (25, 25)
+BUCKET_SIZE = (60, 60)
+BALL_SIZE = (30, 30)
 GRAVITY = 3
 BUCKET_SPEED = 9

@@ -59,10 +59,10 @@ def game() -> None:
         bucket.center = bucket_position
 
         screen.fill(BG_COLOR)
-        pygame.draw.rect(screen, BUCKET_COLOR, bucket, 6, 1)
+        pygame.draw.rect(screen, BUCKET_COLOR, bucket)
         pygame.draw.rect(screen, ball_color, ball)
 
-        score_display = font.render("Score: " + str(score), True, (0, 0, 0))
+        score_display = font.render("Score: " + str(score), True, FONT_COLOR)
         screen.blit(score_display, (10, 10))
 
         collision = bucket.colliderect(ball)
@@ -72,13 +72,13 @@ def game() -> None:
 
         if paused:
             screen.blit(overlay, (0, 0))
-            paused_msg = font.render("Paused: Press Enter to Start", True, (0, 0, 0))
+            paused_msg = font.render("Paused: Press Enter to Start", True, FONT_COLOR)
             paused_msg_rect = paused_msg.get_rect(center=(SCREEN_SIZE[0]/2, SCREEN_SIZE[1]/2))
             screen.blit(paused_msg, paused_msg_rect)
 
         if game_over:
             screen.blit(overlay, (0, 0))
-            game_over_msg = font.render("Score: " + str(score) + " - Press Enter to Try Again", True, (0, 0, 0))
+            game_over_msg = font.render("Score: " + str(score) + " - Press Enter to Try Again", True, FONT_COLOR)
             game_over_msg_rect = game_over_msg.get_rect(center=(SCREEN_SIZE[0]/2, SCREEN_SIZE[1]/2))
             screen.blit(game_over_msg, game_over_msg_rect)
 
