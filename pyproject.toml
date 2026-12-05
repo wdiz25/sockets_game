@@ -1,6 +1,6 @@
 [project]
-name = "sockets-game"
-version = "0.1.0"
+name = "socket-ninja"
+version = "1.0.0"
 description = "simple client/server bucket catch game using pygame"
 readme = "README.md"
 authors = [

@@ -37,7 +37,7 @@ def game() -> None:
     font    = pygame.font.SysFont(None, 36)
     overlay = pygame.Surface(SCREEN_SIZE)
     overlay.fill(OVERLAY_COLOR)
-    pygame.display.set_caption('Sockets Game')
+    pygame.display.set_caption('Socket Ninja - Connect to ' + get_local_ip() + ":" + str(PORT))
     new_ball = True
     ball_color = (0, 0, 0)
     
@@ -112,7 +112,8 @@ def server_program() -> None:
             conn.close()
             print("Client disconnected. Quitting game...")
         
-        print("Input received: " + str(data))
+        if DEBUG:
+            print("Input received: " + str(data))
         if(data == 'w'):
             move_bucket(0, -1)
         if(data == 's'):

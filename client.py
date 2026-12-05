@@ -1,7 +1,17 @@
 import keyboard, socket, time
-from const import BANNER, PORT
+from const import BANNER, PORT, DEBUG
 
 playing = True
+
+def send_key(client_socket, key: str) -> None:
+    if DEBUG:
+        print("Sent key: " + key)
+    try:
+        client_socket.send(key.encode())
+    except Exception:
+        print("Server disconnected. Quitting game...")
+        global playing
+        playing = False
 
 def client_program() -> None:
     for line in BANNER:
@@ -23,20 +33,20 @@ def client_program() -> None:
 
     def on_release_send(event):
         if event.name in ['enter', 'esc']:
-            client_socket.send(event.name.encode())
+            send_key(client_socket, event.name)
         if event.name == 'esc':
             global playing
             playing = False
     keyboard.on_release(on_release_send)
     while playing:
         if keyboard.is_pressed('w'):
-            client_socket.send('w'.encode())
+            send_key(client_socket, 'w')
         if keyboard.is_pressed('s'):
-            client_socket.send('s'.encode())
+            send_key(client_socket, 's')
         if keyboard.is_pressed('a'):
-            client_socket.send('a'.encode())
+            send_key(client_socket, 'a')
         if keyboard.is_pressed('d'):
-            client_socket.send('d'.encode())
+            send_key(client_socket, 'd')
         time.sleep(0.03)
 
     client_socket.close()
