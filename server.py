@@ -4,6 +4,8 @@ from const import *
 bucket_position = STARTING_POSITION
 quit = False
 paused = True
+game_over = False
+score = 0
 
 def get_local_ip() -> str:
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -16,7 +18,7 @@ def get_local_ip() -> str:
     return ip
 
 def move_bucket(x: int, y: int) -> None:
-    global bucket_position, paused
+    global paused, bucket_position
     if paused: return
     posx, posy = bucket_position
     speed = 20
@@ -27,7 +29,7 @@ def move_bucket(x: int, y: int) -> None:
         bucket_position = (posx, posy)
 
 def game() -> None:
-    global quit
+    global quit, paused, game_over, score, bucket_position
     pygame.init()
     clock   = pygame.time.Clock()
     bucket  = pygame.Rect(0, 0, BUCKET_SIZE[0], BUCKET_SIZE[1])
@@ -38,7 +40,6 @@ def game() -> None:
     overlay.fill(PAUSED_COLOR)
     pygame.display.set_caption('Sockets Game')
     new_ball = True
-    score = 0
     ball_color = (0, 0, 0)
     
     while not quit:
@@ -50,11 +51,11 @@ def game() -> None:
             new_ball = False
             ball.center = (random.randint(0, SCREEN_SIZE[0]), 0)
             ball_color = BALL_COLORS[random.randint(0, len(BALL_COLORS) - 1)]
-        elif not paused:
+        elif not paused and not game_over:
             ball.y += GRAVITY
             if ball.y > SCREEN_SIZE[1]:
-                print("Ball missed!")
                 new_ball = True
+                game_over = True
 
         bucket.center = bucket_position
 
@@ -76,11 +77,17 @@ def game() -> None:
             paused_msg_rect = paused_msg.get_rect(center=(SCREEN_SIZE[0]/2, SCREEN_SIZE[1]/2))
             screen.blit(paused_msg, paused_msg_rect)
 
+        if game_over:
+            screen.blit(overlay, (0, 0))
+            game_over_msg = font.render("Score: " + str(score) + " - Press Enter to Try Again", True, (0, 0, 0))
+            game_over_msg_rect = game_over_msg.get_rect(center=(SCREEN_SIZE[0]/2, SCREEN_SIZE[1]/2))
+            screen.blit(game_over_msg, game_over_msg_rect)
+
         pygame.display.update()
         clock.tick(60)
 
 def server_program() -> None:
-    global quit, paused
+    global quit, paused, game_over, score, bucket_position
 
     server_socket = socket.socket()
     try:
@@ -116,7 +123,12 @@ def server_program() -> None:
         if(data == 'd'):
             move_bucket(1, 0)
         if(data == 'enter'):
-            paused = not paused
+            if not game_over:
+                paused = not paused
+            else:
+                game_over = False
+                score = 0
+                bucket_position = STARTING_POSITION
         if(data == 'esc'):
             quit = True
             conn.close()
