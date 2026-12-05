@@ -7,7 +7,7 @@ def send_key(client_socket, key: str) -> None:
     if DEBUG:
         print("Sent key: " + key)
     try:
-        client_socket.send(key.encode())
+        client_socket.send((key + '\n').encode())
     except Exception:
         print("Server disconnected. Quitting game...")
         global playing
@@ -22,6 +22,7 @@ def client_program() -> None:
     print("Connecting to server at " + host + ":" + str(PORT))
 
     client_socket = socket.socket()
+    client_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
     try:
         client_socket.connect((host, PORT))
     except:

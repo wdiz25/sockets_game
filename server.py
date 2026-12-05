@@ -103,7 +103,7 @@ def server_program() -> None:
     conn, address = server_socket.accept()
     print("Connection from client at " + address[0] + ":" + str(address[1]))  
 
-    data = None
+    data = ""
     while not quit:
         try:     
             data = conn.recv(1024).decode()
@@ -112,27 +112,28 @@ def server_program() -> None:
             conn.close()
             print("Client disconnected. Quitting game...")
         
-        if DEBUG:
-            print("Input received: " + str(data))
-        if(data == 'w'):
-            move_bucket(0, -1)
-        if(data == 's'):
-            move_bucket(0, 1)
-        if(data == 'a'):
-            move_bucket(-1, 0)
-        if(data == 'd'):
-            move_bucket(1, 0)
-        if(data == 'enter'):
-            if not game_over:
-                paused = not paused
-            else:
-                game_over = False
-                score = 0
-                bucket_position = STARTING_POSITION
-        if(data == 'esc'):
-            quit = True
-            conn.close()
-            print("Quitting game...")
+        for d in data.splitlines():
+            if DEBUG:
+                print("Input received: " + str(d))
+            if(d == 'w'):
+                move_bucket(0, -1)
+            if(d == 's'):
+                move_bucket(0, 1)
+            if(d == 'a'):
+                move_bucket(-1, 0)
+            if(d == 'd'):
+                move_bucket(1, 0)
+            if(d == 'enter'):
+                if not game_over:
+                    paused = not paused
+                else:
+                    game_over = False
+                    score = 0
+                    bucket_position = STARTING_POSITION
+            if(d == 'esc'):
+                quit = True
+                conn.close()
+                print("Quitting game...")
 
 if __name__ == '__main__':
     threading.Thread(target=server_program, daemon=True).start()
