@@ -21,9 +21,8 @@ def move_bucket(x: int, y: int) -> None:
     global paused, bucket_position
     if paused: return
     posx, posy = bucket_position
-    speed = 20
-    posx += speed * x
-    posy += speed * y
+    posx += int(BUCKET_SPEED * (score * 0.04 + 1) * x)
+    posy += int(BUCKET_SPEED * (score * 0.04 + 1) * y)
     if (posx < SCREEN_SIZE[0] and posx >= 0 and 
         posy < SCREEN_SIZE[1] and posy >= 100):
         bucket_position = (posx, posy)
@@ -37,7 +36,7 @@ def game() -> None:
     screen  = pygame.display.set_mode(SCREEN_SIZE)
     font    = pygame.font.SysFont(None, 36)
     overlay = pygame.Surface(SCREEN_SIZE)
-    overlay.fill(PAUSED_COLOR)
+    overlay.fill(OVERLAY_COLOR)
     pygame.display.set_caption('Sockets Game')
     new_ball = True
     ball_color = (0, 0, 0)
@@ -52,7 +51,7 @@ def game() -> None:
             ball.center = (random.randint(0, SCREEN_SIZE[0]), 0)
             ball_color = BALL_COLORS[random.randint(0, len(BALL_COLORS) - 1)]
         elif not paused and not game_over:
-            ball.y += GRAVITY
+            ball.y += int(GRAVITY * (score * 0.05 + 1))
             if ball.y > SCREEN_SIZE[1]:
                 new_ball = True
                 game_over = True
