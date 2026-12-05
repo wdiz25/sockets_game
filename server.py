@@ -52,7 +52,7 @@ def game() -> None:
             ball_color = BALL_COLORS[random.randint(0, len(BALL_COLORS) - 1)]
         elif not paused and not game_over:
             ball.y += int(GRAVITY * (score * 0.05 + 1))
-            if ball.y > SCREEN_SIZE[1]:
+            if ball.bottom >= SCREEN_SIZE[1]:
                 new_ball = True
                 game_over = True
 
