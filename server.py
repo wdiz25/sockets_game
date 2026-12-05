@@ -29,12 +29,17 @@ def move_bucket(x: int, y: int) -> None:
 def game() -> None:
     global quit
     pygame.init()
-    clock  = pygame.time.Clock()
-    bucket = pygame.Rect(0, 0, BUCKET_SIZE[0], BUCKET_SIZE[1])
-    ball   = pygame.Rect(0, 0, BALL_SIZE[0], BALL_SIZE[1])
-    screen = pygame.display.set_mode(SCREEN_SIZE)
+    clock   = pygame.time.Clock()
+    bucket  = pygame.Rect(0, 0, BUCKET_SIZE[0], BUCKET_SIZE[1])
+    ball    = pygame.Rect(0, 0, BALL_SIZE[0], BALL_SIZE[1])
+    screen  = pygame.display.set_mode(SCREEN_SIZE)
+    font    = pygame.font.SysFont(None, 36)
+    overlay = pygame.Surface(SCREEN_SIZE)
+    overlay.fill(PAUSED_COLOR)
     pygame.display.set_caption('Sockets Game')
     new_ball = True
+    score = 0
+    ball_color = (0, 0, 0)
     
     while not quit:
         for event in pygame.event.get():
@@ -44,6 +49,7 @@ def game() -> None:
         if new_ball:
             new_ball = False
             ball.center = (random.randint(0, SCREEN_SIZE[0]), 0)
+            ball_color = BALL_COLORS[random.randint(0, len(BALL_COLORS) - 1)]
         elif not paused:
             ball.y += GRAVITY
             if ball.y > SCREEN_SIZE[1]:
@@ -54,11 +60,21 @@ def game() -> None:
 
         screen.fill(BG_COLOR)
         pygame.draw.rect(screen, BUCKET_COLOR, bucket, 6, 1)
-        pygame.draw.rect(screen, BALL_COLORS[0], ball)
-       
+        pygame.draw.rect(screen, ball_color, ball)
+
+        score_display = font.render("Score: " + str(score), True, (0, 0, 0))
+        screen.blit(score_display, (10, 10))
+
         collision = bucket.colliderect(ball)
         if collision:
             new_ball = True
+            score += 1
+
+        if paused:
+            screen.blit(overlay, (0, 0))
+            paused_msg = font.render("Paused: Press Enter to Start", True, (0, 0, 0))
+            paused_msg_rect = paused_msg.get_rect(center=(SCREEN_SIZE[0]/2, SCREEN_SIZE[1]/2))
+            screen.blit(paused_msg, paused_msg_rect)
 
         pygame.display.update()
         clock.tick(60)

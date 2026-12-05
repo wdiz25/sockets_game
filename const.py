@@ -2,7 +2,6 @@
 PORT = 5000
 
 # Client Configuration
-SLEEP_TIME = 0.03
 BANNER = [
     r"   _____            _        _          _____                       ",
     r"  / ____|          | |      | |        / ____|                      ",
@@ -17,11 +16,14 @@ BANNER = [
 BG_COLOR = (204, 230, 255)
 BUCKET_COLOR = (0, 51, 204)
 BALL_COLORS = [
-    (255, 0, 204)
+    (255, 0, 204),
+    (204, 255, 0),
+    (0, 204, 255),
 ]
+PAUSED_COLOR = (0, 230, 255)
 
 SCREEN_SIZE = (800, 600)
-STARTING_POSITION = (400, 300)
+STARTING_POSITION = (400, 500)
 GRAVITY = 5
 
 BUCKET_SIZE = (75, 75)

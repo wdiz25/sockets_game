@@ -1,5 +1,5 @@
 import keyboard, socket, time
-from const import BANNER, SLEEP_TIME, PORT
+from const import BANNER, PORT
 
 playing = True
 
@@ -37,7 +37,7 @@ def client_program() -> None:
             client_socket.send('a'.encode())
         if keyboard.is_pressed('d'):
             client_socket.send('d'.encode())
-        time.sleep(SLEEP_TIME)
+        time.sleep(0.03)
 
     client_socket.close()
     print("Thanks for playing!")
