@@ -4,7 +4,7 @@
 
 This project demonstrates the client-server model in networking. The server side of the connection displays a Pygame interface for the game. A client either on the same host or within the LAN sends the keystrokes to the server for game input. The goal of the game is to catch every falling object. If you miss one, it's game over.
 
-<center><video width="70%" controls src="docs/game_demo.mp4" title="Demonstration of Server Side"></video></center>
+[Game Demo](https://github.com/user-attachments/assets/74ffff4a-7914-4138-a338-5d6402614c5d)
 
 When the user starts the server, they will be given the device's IP address for the client to connect to. Once the client starts, the user is prompted to enter this IP address. To connect to the server on localhost users can skip this step and press enter.
 
