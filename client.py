@@ -1,4 +1,6 @@
-import keyboard, socket, time
+import keyboard
+import socket
+import time
 from const import BANNER, PORT, DEBUG
 
 playing = True

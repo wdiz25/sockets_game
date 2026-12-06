@@ -1,4 +1,8 @@
-import sys, threading, pygame, socket, random
+import sys
+import threading
+import pygame
+import socket
+import random
 from const import *
 
 bucket_position = STARTING_POSITION
