@@ -1,6 +1,6 @@
 # Socket Ninja
 ![Course: Computer Communication Networks](https://img.shields.io/badge/Course-Computer%20Communication%20Networks-gold?style=flat-square)
-![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fwdiz25%2Fsockets_game%2Frefs%2Fheads%2Fmain%2Fpyproject.toml&style=flat-square)
+![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fwdiz25%2Fsockets_game%2Fmain%2Fpyproject.toml&style=flat-square)
 
 This project demonstrates the client-server model in networking. The server side of the connection displays a Pygame interface for the game. A client either on the same host or within the LAN sends the keystrokes to the server for game input. The goal of the game is to catch every falling object. If you miss one, it's game over.
 
